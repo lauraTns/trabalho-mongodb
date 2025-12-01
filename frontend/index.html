@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODO Mongo Demo - Painel Corrigido</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h1><i class='fa-solid fa-list-check'></i> TODO Mongo Demo</h1>
+        <ul>
+            <li><a href="#" onclick="showTab('status')"><i class='fa-solid fa-heartbeat'></i> Status</a></li>
+            <li><a href="#" onclick="showTab('users')"><i class='fa-solid fa-users'></i> Usuários</a></li>
+            <li><a href="#" onclick="showTab('tasks')"><i class='fa-solid fa-tasks'></i> Tarefas</a></li>
+            <li><a href="#" onclick="showTab('analytics')"><i class='fa-solid fa-chart-bar'></i> Analytics</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Aba Status -->
+        <div id="status" class="tab">
+            <h2><i class='fa-solid fa-heartbeat'></i> Status da API</h2>
+            <button onclick="checkHealth()"><i class='fa-solid fa-sync'></i> Verificar</button>
+            <p id="healthStatus"></p>
+        </div>
+
+        <!-- Aba Usuários -->
+        <div id="users" class="tab active">
+            <h2><i class='fa-solid fa-users'></i> Gerenciar Usuários</h2>
+            <div class='split-screen'>
+                <div class='form-section'>
+                    <label for='nameInput'>Nome do Usuário:</label>
+                    <input type='text' id='nameInput' placeholder='Ex.: João Silva'>
+                    <label for='emailInput'>Email do Usuário:</label>
+                    <input type='email' id='emailInput' placeholder='Ex.: joao@email.com'>
+                    <button onclick='addUser()'><i class='fa-solid fa-user-plus'></i> Adicionar</button>
+                </div>
+                <div class='cards-section' id='userCards'></div>
+            </div>
+        </div>
+
+        <!-- Aba Tarefas -->
+        <div id="tasks" class="tab">
+            <h2><i class='fa-solid fa-tasks'></i> Gerenciar Tarefas</h2>
+            <div class='split-screen'>
+                <div class='form-section'>
+                    <label for='taskInput'>Título da Tarefa:</label>
+                    <input type='text' id='taskInput' placeholder='Ex.: Finalizar relatório'>
+                    <label for='tagsInput'>Tags (separadas por vírgula):</label>
+                    <input type='text' id='tagsInput' placeholder='Ex.: urgente, trabalho'>
+                    <label for='dueDateInput'>Data de Entrega:</label>
+                    <input type='date' id='dueDateInput'>
+                    <label for='userSelect'>Usuário Responsável:</label>
+                    <select id='userSelect'></select>
+                    <button onclick='addTask()'><i class='fa-solid fa-plus'></i> Adicionar</button>
+                </div>
+                <div class='cards-section' id='taskCards'></div>
+            </div>
+        </div>
+
+        <!-- Aba Analytics -->
+        <div id="analytics" class="tab">
+            <h2><i class='fa-solid fa-chart-bar'></i> Top Tags</h2>
+            <div class='split-screen'>
+                <div class='form-section'>
+                    <label for='analyticsUserSelect'>Filtrar por Usuário:</label>
+                    <select id='analyticsUserSelect'></select>
+                    <button onclick='fetchAnalytics()'><i class='fa-solid fa-chart-line'></i> Carregar Analytics</button>
+                </div>
+                <div class='cards-section'>
+                    <ul id='analyticsList'></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src='app.js'></script>
+</body>
+</html>
