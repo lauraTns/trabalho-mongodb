@@ -1,5 +1,6 @@
 
 const API_BASE = 'http://localhost:3000';
+let usersCache = [];
 
 function showTab(tabId) {
     document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
@@ -17,6 +18,7 @@ async function checkHealth() {
 async function fetchUsers() {
     const response = await fetch(`${API_BASE}/users`);
     const users = await response.json();
+    usersCache = users;
     const container = document.getElementById('userCards');
     container.innerHTML = '';
     users.forEach(user => {
@@ -50,8 +52,9 @@ async function deleteUser(id) {
 
 function loadUserOptions(users) {
     const select = document.getElementById('userSelect');
+    const filterSelect = document.getElementById('filterUserSelect');
     const analyticsSelect = document.getElementById('analyticsUserSelect');
-    select.innerHTML = ''; analyticsSelect.innerHTML = '<option value="">Todos</option>';
+    select.innerHTML = ''; filterSelect.innerHTML = '<option value="">Todos</option>'; analyticsSelect.innerHTML = '<option value="">Todos</option>';
     users.forEach(user => {
         const option = document.createElement('option');
         option.value = user._id;
@@ -60,23 +63,30 @@ function loadUserOptions(users) {
         const option2 = document.createElement('option');
         option2.value = user._id;
         option2.textContent = user.name;
-        analyticsSelect.appendChild(option2);
+        filterSelect.appendChild(option2);
+        const option3 = document.createElement('option');
+        option3.value = user._id;
+        option3.textContent = user.name;
+        analyticsSelect.appendChild(option3);
     });
 }
 
 // Tarefas
-async function fetchTasks() {
-    const response = await fetch(`${API_BASE}/tasks`);
+async function fetchTasks(userId = '') {
+    const url = userId ? `${API_BASE}/tasks?userId=${userId}` : `${API_BASE}/tasks`;
+    const response = await fetch(url);
     const tasks = await response.json();
     const container = document.getElementById('taskCards');
     container.innerHTML = '';
     tasks.forEach(task => {
+        const userName = usersCache.find(u => u._id === task.userId)?.name || 'Desconhecido';
         const card = document.createElement('div');
         card.className = 'task-card';
         card.innerHTML = `<h3>${task.title} ${task.done ? '(✅)' : ''}</h3>`;
         const details = document.createElement('div');
         details.className = 'task-details';
         details.innerHTML = `
+            <p><strong>Responsável:</strong> ${userName}</p>
             <p><strong>Status:</strong> ${task.done ? 'Concluída' : 'Pendente'}</p>
             <p><strong>Tags:</strong> ${task.tags.join(', ') || 'Nenhuma'}</p>
             <p><strong>Data de Entrega:</strong> ${task.dueDate ? new Date(task.dueDate).toLocaleDateString() : 'Não definida'}</p>
@@ -120,6 +130,11 @@ async function deleteTask(id) {
 async function markDone(id) {
     await fetch(`${API_BASE}/tasks/${id}/done`, { method: 'PATCH' });
     fetchTasks();
+}
+
+function filterTasks() {
+    const userId = document.getElementById('filterUserSelect').value;
+    fetchTasks(userId);
 }
 
 // Analytics

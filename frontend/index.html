@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TODO Mongo Demo - Painel Corrigido</title>
+    <title>TODO Mongo Demo - Completo</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -20,14 +20,14 @@
 
     <div class="container">
         <!-- Aba Status -->
-        <div id="status" class="tab">
+        <div id="status" class="tab active">
             <h2><i class='fa-solid fa-heartbeat'></i> Status da API</h2>
             <button onclick="checkHealth()"><i class='fa-solid fa-sync'></i> Verificar</button>
             <p id="healthStatus"></p>
         </div>
 
         <!-- Aba Usuários -->
-        <div id="users" class="tab active">
+        <div id="users" class="tab">
             <h2><i class='fa-solid fa-users'></i> Gerenciar Usuários</h2>
             <div class='split-screen'>
                 <div class='form-section'>
@@ -55,6 +55,10 @@
                     <label for='userSelect'>Usuário Responsável:</label>
                     <select id='userSelect'></select>
                     <button onclick='addTask()'><i class='fa-solid fa-plus'></i> Adicionar</button>
+                    <hr>
+                    <label for='filterUserSelect'>Filtrar por Usuário:</label>
+                    <select id='filterUserSelect'></select>
+                    <button onclick='filterTasks()'><i class='fa-solid fa-filter'></i> Filtrar</button>
                 </div>
                 <div class='cards-section' id='taskCards'></div>
             </div>
